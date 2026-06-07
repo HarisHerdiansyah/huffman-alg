@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+data/*.json
+data/*.csv
+data/*.txt
+out/*.txt
+out/*.bin
