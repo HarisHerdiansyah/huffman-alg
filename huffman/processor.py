@@ -111,10 +111,9 @@ class HuffmanProcessor:
     padding_info = f'{extra_padding:08b}'
     padded_bitstring = padding_info + bitstring + ('0' * extra_padding)
 
-    byte_array = bytearray()
-    for i in range(0, len(padded_bitstring), 8):
-      byte = int(padded_bitstring[i : i + 8], 2)
-      byte_array.append(byte)
+    byte_array = bytes(
+      int(padded_bitstring[i : i + 8], 2) for i in range(0, len(padded_bitstring), 8)
+    )
 
     with open(output_path, 'wb') as f:
       f.write(byte_array)
